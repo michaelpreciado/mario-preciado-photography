@@ -53,199 +53,44 @@
 </script>
 
 <!-- crossorigin is REQUIRED on font preloads even same-origin, or each file is fetched twice -->
-<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
-
-<!-- Marks JS alive BEFORE first paint so progressive-enhancement styles only
-     apply when something can actually reveal the content. -->
-<script>document.documentElement.classList.add('js');</script>
-
 <script type="module" src="/js/main.js"></script>
 </head>
 
-<body style="--gel:78deg">
-
-<div class="rig" aria-hidden="true">
-  <span class="rig__wheel rig__wheel--a"></span>
-  <span class="rig__wheel rig__wheel--b"></span>
-  <span class="rig__wheel rig__wheel--c"></span>
-  <span class="rig__haze"></span>
-</div>
-
-<div class="hud" aria-hidden="true">
-  <span class="hud__corner hud__corner--tl"></span>
-  <span class="hud__corner hud__corner--tr"></span>
-  <span class="hud__corner hud__corner--bl"></span>
-  <span class="hud__corner hud__corner--br"></span>
-  <div class="hud__progress"><span class="hud__progress-fill"></span></div>
-  <div class="hud__rail">
-    <span class="hud__ticks"></span>
-    <span class="hud__ch mono">CH <b class="hud__ch-n">01</b> <i>·</i> <b class="hud__ch-gel">LIQUID</b> <i>·</i> <b class="hud__ch-k">3200K</b></span>
-  </div>
-  <div class="hud__meter"><span class="hud__meter-fill"></span></div>
-</div>
-<div class="scanlines" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-
-<a href="#main" class="skip-link">Skip to content</a>
-
-<header class="nav">
-  <a class="nav__mark" href="/" aria-label="Mario Preciado — home">
-    <span class="nav__dot" aria-hidden="true"></span>
-    <span class="nav__name glitch" data-text="MARIO PRECIADO">MARIO PRECIADO</span>
-  </a>
-
-  <nav id="nav-links" class="nav__links" aria-label="Primary">
-    <a href="/"><span class="nav__idx" aria-hidden="true">01</span>HOME</a>
-    <a href="/work/"><span class="nav__idx" aria-hidden="true">02</span>WORK</a>
-    <a href="/about/" aria-current="page"><span class="nav__idx" aria-hidden="true">03</span>ABOUT</a>
-    <a href="/contact/"><span class="nav__idx" aria-hidden="true">04</span>CONTACT</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/work/">Portfolio</a>
+    <a class="name" href="/">Mario Preciado</a>
+    <a href="/about/" aria-current="page">About</a>
+    <a href="/contact/">Contact</a>
   </nav>
-
-  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-    <span class="nav__toggle-bar"></span>
-    <span class="nav__toggle-bar"></span>
-  </button>
 </header>
 
 <main id="main">
-  <section id="about" class="about" aria-label="About Mario Preciado" data-ch="06" data-gel="Green" data-k="4400K" data-hue="78">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="eyebrow__idx" aria-hidden="true">06</span>About the artist</p>
-      <h2 class="sec-title reveal">Behind the<br><em>lens</em></h2>
-    </header>
-
-    <div class="about__grid">
-      <div class="about__panel reveal">
-        <div class="panel">
-          <span class="panel__bar mono" aria-hidden="true">
-            <span class="panel__dots"><i></i><i></i><i></i></span>
-            Mario Preciado — Bay Area, CA
-          </span>
-          <div class="panel__body">
-            <p class="about__line"><span class="mono about__prompt" aria-hidden="true">—</span> I'm <strong>Mario Preciado</strong>, a Bay Area based photographer.</p>
-            <p class="about__line">My photography consists of live music, street, fashion, portraiture, art culture and community. My focus is expressing the style and vibrant colors that I believe help reflect the atmosphere of these subjects and events.</p>
-            <p class="about__line about__line--em">I look forward to working with you.</p>
-          </div>
-        </div>
-
-        <ul class="stats" aria-label="At a glance">
-          <li><span class="stats__n">Live</span><span class="stats__k mono">Music &amp; events</span></li>
-          <li><span class="stats__n">Editorial</span><span class="stats__k mono">Portrait &amp; feature</span></li>
-          <li><span class="stats__n">Bay Area</span><span class="stats__k mono">Available to travel</span></li>
-        </ul>
-
-        <div class="about__cta">
-          <a class="btn" href="/contact/"><span>Get in touch</span><svg class="sprite" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7h8V5h2v2h2v2h-2v2h-2V9H2V7z"/></svg></a>
-          <a class="btn btn--ghost" href="https://www.instagram.com/mariopreciado.art" target="_blank" rel="noopener noreferrer"><span>@mariopreciado.art</span></a>
-        </div>
+<section class="about">
+      <picture>
+  <source type="image/avif" srcset="/assets/images/opt/portfolio_009-320.avif 320w, /assets/images/opt/portfolio_009-480.avif 480w, /assets/images/opt/portfolio_009-654.avif 654w" sizes="440px">
+  <source type="image/webp" srcset="/assets/images/opt/portfolio_009-320.webp 320w, /assets/images/opt/portfolio_009-480.webp 480w, /assets/images/opt/portfolio_009-654.webp 654w" sizes="440px">
+  <img class="frame__img" src="/assets/images/opt/portfolio_009-480.webp" width="654" height="854" alt="Guitarist in a black cowboy hat and fringed jacket playing against a fiery orange backdrop." decoding="async" fetchpriority="high">
+</picture>
+      <div>
+        <h1>About</h1>
+        <p>I’m Mario Preciado, a photographer based in the Bay Area.</p>
+        <p>I photograph live music, street life, fashion and portraits. I use color to show how it felt to be in the room, on stage or in the crowd.</p>
+        <a href="/contact/">Get in touch →</a>
       </div>
-
-      <div class="about__stack">
-        <div class="strip__item reveal" style="--i:0">
-          <div class="frame__media" style="--ar:0.7499;background-image:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwBQCdASoYACAAPu1gqU6ppaQiN/qoATAdiWwAnTKEeYEQAHG14ioywgQu6wPfP9tksPlWpndYAAD+6Le36XP8ebhb/3SslbwYxEbt5/G6H+rtsLm3RoaHQsVgIzMd/JIe+fGr3P4DRheHq76HEVEdPBH3ou9vV4CjetJHvseWPDQ0O6GsVYbuXOT0UsgO8eQXgv9nFY6a1/PJ/QUQTrCZogd0j2UajSINp7oGjJgAAA==)">
-            <picture>
-              <source type="image/avif" srcset="/assets/images/opt/portfolio_007-320.avif 320w, /assets/images/opt/portfolio_007-480.avif 480w, /assets/images/opt/portfolio_007-960.avif 960w, /assets/images/opt/portfolio_007-1280.avif 1280w" sizes="(min-width: 768px) 20vw, 26vw">
-              <source type="image/webp" srcset="/assets/images/opt/portfolio_007-320.webp 320w, /assets/images/opt/portfolio_007-480.webp 480w, /assets/images/opt/portfolio_007-960.webp 960w, /assets/images/opt/portfolio_007-1280.webp 1280w" sizes="(min-width: 768px) 20vw, 26vw">
-              <img class="frame__img" src="/assets/images/opt/portfolio_007-480.webp" width="1280" height="1707" alt="Lone performer silhouetted against a giant glowing orange orb backdrop in a red-washed room." decoding="async" loading="lazy">
-            </picture>
-            <span class="frame__veil" aria-hidden="true"></span>
-          </div>
-        </div>
-        <div class="strip__item reveal" style="--i:1">
-          <div class="frame__media" style="--ar:0.7658;background-image:url(data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAADwBQCdASoYAB8APvViqU6qpaQiMAwBUB6JbACdMoRwABo0rx2EDnFXxCT7u4OCCp6Bg5VavDOlkAD+0MKg6yz572H8RNBUymkIUiSO8kpFyvgpaTxoKr5ORN3mOkpK4/4cxTRnqlZLDRp0k/Pqgq/M/tedwnuPqEL1fQC6HeM0mSXXWh1ZlLR+qvaY4u3eH1glw+6xSs0fPKylNhabkGJkl5WQVddkVXPZzr0gGSBRyaSRAoCxVcEwKmduxUfULt8Tcvj5fhHupi6hH+HX6t8TG35k/K6mEiGLAIDBtstXN5+SB1mRhYfYLqCEEAAA)">
-            <picture>
-              <source type="image/avif" srcset="/assets/images/opt/portfolio_009-320.avif 320w, /assets/images/opt/portfolio_009-480.avif 480w, /assets/images/opt/portfolio_009-654.avif 654w" sizes="(min-width: 768px) 20vw, 26vw">
-              <source type="image/webp" srcset="/assets/images/opt/portfolio_009-320.webp 320w, /assets/images/opt/portfolio_009-480.webp 480w, /assets/images/opt/portfolio_009-654.webp 654w" sizes="(min-width: 768px) 20vw, 26vw">
-              <img class="frame__img" src="/assets/images/opt/portfolio_009-480.webp" width="654" height="854" alt="Guitarist in a black cowboy hat and fringed jacket playing against a fiery orange backdrop." decoding="async" loading="lazy">
-            </picture>
-            <span class="frame__veil" aria-hidden="true"></span>
-          </div>
-        </div>
-        <div class="strip__item reveal" style="--i:2">
-          <div class="frame__media" style="--ar:1.3333;background-image:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACQBgCdASoYABIAPwFysVIrJqSiqAqpYCAJbACdMtU8LoLzZ6AP//iYAB4aoTce1midx1wOuVHoD8FrmEIgAP50i7jCaV2r3gR5f2+kXlIIdpNOHOk9IluOe/VCgcuTd9O4qfDx1eylYVot1l3wy0VSyiDCTA8bWxt6qCHg9Y0Y6rIWlOBoMfbRNbWiBkm9HUfzLOrvIVqdey/lwuhkc7Rg5om4Glpt+S0RvXyYvgTpaVtO1IYORiAA)">
-            <picture>
-              <source type="image/avif" srcset="/assets/images/opt/portfolio_010-320.avif 320w, /assets/images/opt/portfolio_010-480.avif 480w, /assets/images/opt/portfolio_010-848.avif 848w" sizes="(min-width: 768px) 20vw, 26vw">
-              <source type="image/webp" srcset="/assets/images/opt/portfolio_010-320.webp 320w, /assets/images/opt/portfolio_010-480.webp 480w, /assets/images/opt/portfolio_010-848.webp 848w" sizes="(min-width: 768px) 20vw, 26vw">
-              <img class="frame__img" src="/assets/images/opt/portfolio_010-480.webp" width="848" height="636" alt="Long-haired guitarist in a wide-brimmed hat singing at the microphone under warm amber light." decoding="async" loading="lazy">
-            </picture>
-            <span class="frame__veil" aria-hidden="true"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" class="services" aria-label="Services" data-ch="04" data-gel="Violet" data-k="6500K" data-hue="-60">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="eyebrow__idx" aria-hidden="true">04</span>Services</p>
-      <h2 class="sec-title reveal">What I<br><em>shoot</em></h2>
-      <p class="sec-note mono reveal">Rates and availability by inquiry — send the date and the room.</p>
-    </header>
-
-    <ul class="svc-grid">
-        <li class="svc reveal" style="--i:0">
-          <span class="svc__no mono" aria-hidden="true">01</span>
-          <h3 class="svc__name">Live Music</h3>
-          <p class="svc__tag mono">Venues · festivals · tours</p>
-          <p class="svc__line">Full sets shot from the pit and the floor. Low light is the point, not the problem.</p>
-        </li>
-        <li class="svc reveal" style="--i:1">
-          <span class="svc__no mono" aria-hidden="true">02</span>
-          <h3 class="svc__name">Portraiture</h3>
-          <p class="svc__tag mono">Artists · bands · press</p>
-          <p class="svc__line">Character-driven portraits, on location or in the room you already play in.</p>
-        </li>
-        <li class="svc reveal" style="--i:2">
-          <span class="svc__no mono" aria-hidden="true">03</span>
-          <h3 class="svc__name">Editorial</h3>
-          <p class="svc__tag mono">Features · profiles</p>
-          <p class="svc__line">Story-led shoots for features and profiles, built around the piece being written.</p>
-        </li>
-        <li class="svc reveal" style="--i:3">
-          <span class="svc__no mono" aria-hidden="true">04</span>
-          <h3 class="svc__name">Fashion</h3>
-          <p class="svc__tag mono">Lookbooks · styled shoots</p>
-          <p class="svc__line">Styled work with the same colour-forward eye that runs through the live sets.</p>
-        </li>
-        <li class="svc reveal" style="--i:4">
-          <span class="svc__no mono" aria-hidden="true">05</span>
-          <h3 class="svc__name">Art Culture</h3>
-          <p class="svc__tag mono">Openings · installations</p>
-          <p class="svc__line">Coverage of shows, openings and the scenes that grow around them.</p>
-        </li>
-        <li class="svc reveal" style="--i:5">
-          <span class="svc__no mono" aria-hidden="true">06</span>
-          <h3 class="svc__name">Community</h3>
-          <p class="svc__tag mono">Events · gatherings</p>
-          <p class="svc__line">The crowd, the room and everything happening off the stage.</p>
-        </li>
-    </ul>
-  </section>
-
-  <section class="cta" aria-label="Work with Mario">
-    <div class="cta__inner reveal">
-      <h2 class="cta__title">Have a show<br><em>coming up?</em></h2>
-      <a class="btn" href="/contact/"><span>Get in touch</span><svg class="sprite" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7h8V5h2v2h2v2h-2v2h-2V9H2V7z"/></svg></a>
-    </div>
-  </section>
+    </section>
 </main>
 
-<footer class="foot">
-  <p class="foot__mega" aria-hidden="true">Mario Preciado</p>
-  <p class="mono">&copy; <span id="year">2026</span> Mario Preciado Photography</p>
-  <p class="mono foot__made">San Francisco Bay Area</p>
-  <a class="foot__ig" href="https://www.instagram.com/mariopreciado.art" target="_blank" rel="noopener noreferrer" aria-label="Mario Preciado on Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+<footer>
+  <span>© 2026 Mario Preciado Photography</span>
+  <a href="https://www.instagram.com/mariopreciado.art">@mariopreciado.art</a>
 </footer>
-
-<dialog id="lb" class="lb" aria-label="Full screen frame">
-  <div class="lb__stage"></div>
-  <p class="lb__meta mono" role="status" aria-live="polite"></p>
-  <button class="lb__nav lb__nav--prev" type="button" aria-label="Previous frame"><svg class="sprite" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 7H6V5H4v2H2v2h2v2h2V9h8V7z"/></svg></button>
-  <button class="lb__nav lb__nav--next" type="button" aria-label="Next frame"><svg class="sprite" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7h8V5h2v2h2v2h-2v2h-2V9H2V7z"/></svg></button>
-  <button class="lb__close" type="button" aria-label="Close"><svg class="sprite" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2h2v2H3V2zm2 2h2v2H5V4zm2 2h2v2H7V6zm2-2h2v2H9V4zm2-2h2v2h-2V2zM9 8h2v2H9V8zm2 2h2v2h-2v-2zm2 2h2v2h-2v-2zM7 8h2v2H7V8zm-2 2h2v2H5v-2zm-2 2h2v2H3v-2zM1 14h2v2H1v-2zm12 0h2v2h-2v-2zM1 0h2v2H1V0zm12 0h2v2h-2V0z"/></svg></button>
-</dialog>
 
 </body>
 </html>

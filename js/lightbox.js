@@ -51,17 +51,17 @@ export function initLightbox() {
   // Injected here rather than emitted by the build, for the same reason
   // `cursor: none` is applied from script: a control that cannot work without
   // JavaScript should not exist in markup served to someone without it.
-  const addTrigger = (host, label, i) => {
+  const addTrigger = (host, label) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'frame__zoom';
     btn.innerHTML = ICON_EXPAND;
     btn.setAttribute('aria-label', label);
-    btn.addEventListener('click', () => open(i));
+    btn.addEventListener('click', () => open(frames.indexOf(host)));
     host.appendChild(btn);
   };
 
-  all.forEach((fig, i) => addTrigger(fig, `View ${fig.dataset.title ?? 'frame'} full screen`, i));
+  all.forEach(fig => addTrigger(fig, `View ${fig.dataset.title ?? 'frame'} full screen`));
 
   // The solo page's photograph has nowhere to navigate to, so going full screen
   // is the obvious gesture there and gives the lightbox a home on that page too.
@@ -71,7 +71,7 @@ export function initLightbox() {
     const solo = document.querySelector('.solo__stage');
     if (!solo) return;
     solo.style.position = 'relative';
-    addTrigger(solo, 'View this frame full screen', 0);
+    addTrigger(solo, 'View this frame full screen');
     frames = [solo];
   }
 

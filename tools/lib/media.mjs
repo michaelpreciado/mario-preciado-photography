@@ -97,7 +97,7 @@ export function frame(name, entry, { sizes, size, index }) {
   return [
     `<figure class="frame frame--${size} reveal" data-idx="${index}" data-name="${name}" data-light="${meta.light.join(' ')}" data-title="${esc(meta.title)}">`,
     `  <a class="frame__link" href="/work/${slug}/" aria-label="${esc(meta.title)} — open frame">`,
-    indent(media(entry, meta, { sizes }), 4),
+    indent(media(entry, meta, { sizes, eager: index <= 2 }), 4),
     `    <figcaption class="frame__cap">`,
     `      <span class="frame__no mono">${String(index).padStart(2, '0')}</span>`,
     `      <span class="frame__title">${esc(meta.title)}</span>`,

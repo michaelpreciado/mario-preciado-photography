@@ -1,24 +1,5 @@
-/**
- * lightbox.js — full screen, without leaving the page.
- *
- * This sits alongside the real /work/<slug>/ pages rather than replacing them.
- * Those pages are the shareable, crawlable, linkable version of each frame and
- * they stay the primary click. The lightbox is for the other mode: flicking
- * through the set quickly without paying for a navigation each time.
- *
- * Built on a native <dialog> and showModal(), which brings the focus trap,
- * Escape, the inert background and the top layer with it. Every one of those is
- * a thing that goes quietly wrong when hand-rolled, and three of them are
- * invisible when they break.
- *
- * The photograph is not re-specified here. The grid's own <picture> — with its
- * full AVIF and WebP ladder — is cloned, and only `sizes` is rewritten. So no
- * second copy of the image manifest ships in the HTML, the browser picks the
- * right rung by itself, and the already-decoded grid variant paints instantly
- * as its own placeholder while a larger one streams in behind it. That is the
- * .frame__veil idea pointed at a different problem.
- */
-
+// Open the responsive gallery images in a native dialog. Detail URLs remain
+// available through each caption and through modified clicks on the image.
 import { lockScroll, unlockScroll } from './env.js';
 
 const ICON_EXPAND =
@@ -47,21 +28,15 @@ export function initLightbox() {
   const all = [...document.querySelectorAll('.work__seq .frame')];
   frames = all;
 
-  // ── triggers ──
-  // Injected here rather than emitted by the build, for the same reason
-  // `cursor: none` is applied from script: a control that cannot work without
-  // JavaScript should not exist in markup served to someone without it.
-  const addTrigger = (host, label, i) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'frame__zoom';
-    btn.innerHTML = ICON_EXPAND;
-    btn.setAttribute('aria-label', label);
-    btn.addEventListener('click', () => open(i));
-    host.appendChild(btn);
-  };
-
-  all.forEach((fig, i) => addTrigger(fig, `View ${fig.dataset.title ?? 'frame'} full screen`, i));
+  for (const frame of all) {
+    const link = frame.querySelector('.frame__link');
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      open(frames.indexOf(frame), link);
+    });
+  }
 
   // The solo page's photograph has nowhere to navigate to, so going full screen
   // is the obvious gesture there and gives the lightbox a home on that page too.
@@ -71,7 +46,13 @@ export function initLightbox() {
     const solo = document.querySelector('.solo__stage');
     if (!solo) return;
     solo.style.position = 'relative';
-    addTrigger(solo, 'View this frame full screen', 0);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'frame__zoom';
+    button.innerHTML = ICON_EXPAND;
+    button.setAttribute('aria-label', 'View this frame full screen');
+    button.addEventListener('click', () => open(0, button));
+    solo.append(button);
     frames = [solo];
   }
 
@@ -144,12 +125,12 @@ export function initLightbox() {
     nextBtn.hidden = single;
   }
 
-  function open(i) {
-    opener = document.activeElement;
+  function open(i, trigger) {
+    opener = trigger;
     show(i);
     lb.showModal();
     lockScroll();
-    closeBtn.focus();
+    closeBtn.focus({ preventScroll: true });
   }
 
   function close() {
@@ -162,7 +143,7 @@ export function initLightbox() {
     stage.replaceChildren();
     // showModal restores focus on its own in most engines; doing it explicitly
     // covers the ones that don't and costs nothing when they do.
-    opener?.focus?.();
+    opener?.focus({ preventScroll: true });
     opener = null;
   });
 

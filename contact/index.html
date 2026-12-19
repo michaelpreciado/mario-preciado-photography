@@ -53,72 +53,30 @@
 </script>
 
 <!-- crossorigin is REQUIRED on font preloads even same-origin, or each file is fetched twice -->
-<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
-
-<!-- Marks JS alive BEFORE first paint so progressive-enhancement styles only
-     apply when something can actually reveal the content. -->
-<script>document.documentElement.classList.add('js');</script>
-
 <script type="module" src="/js/main.js"></script>
 </head>
 
-<body style="--gel:128deg">
-
-<div class="rig" aria-hidden="true">
-  <span class="rig__wheel rig__wheel--a"></span>
-  <span class="rig__wheel rig__wheel--b"></span>
-  <span class="rig__wheel rig__wheel--c"></span>
-  <span class="rig__haze"></span>
-</div>
-
-<div class="hud" aria-hidden="true">
-  <span class="hud__corner hud__corner--tl"></span>
-  <span class="hud__corner hud__corner--tr"></span>
-  <span class="hud__corner hud__corner--bl"></span>
-  <span class="hud__corner hud__corner--br"></span>
-  <div class="hud__progress"><span class="hud__progress-fill"></span></div>
-  <div class="hud__rail">
-    <span class="hud__ticks"></span>
-    <span class="hud__ch mono">CH <b class="hud__ch-n">01</b> <i>·</i> <b class="hud__ch-gel">LIQUID</b> <i>·</i> <b class="hud__ch-k">3200K</b></span>
-  </div>
-  <div class="hud__meter"><span class="hud__meter-fill"></span></div>
-</div>
-<div class="scanlines" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-
-<a href="#main" class="skip-link">Skip to content</a>
-
-<header class="nav">
-  <a class="nav__mark" href="/" aria-label="Mario Preciado — home">
-    <span class="nav__dot" aria-hidden="true"></span>
-    <span class="nav__name glitch" data-text="MARIO PRECIADO">MARIO PRECIADO</span>
-  </a>
-
-  <nav id="nav-links" class="nav__links" aria-label="Primary">
-    <a href="/"><span class="nav__idx" aria-hidden="true">01</span>HOME</a>
-    <a href="/work/"><span class="nav__idx" aria-hidden="true">02</span>WORK</a>
-    <a href="/about/"><span class="nav__idx" aria-hidden="true">03</span>ABOUT</a>
-    <a href="/contact/" aria-current="page"><span class="nav__idx" aria-hidden="true">04</span>CONTACT</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/work/">Portfolio</a>
+    <a class="name" href="/">Mario Preciado</a>
+    <a href="/about/">About</a>
+    <a href="/contact/" aria-current="page">Contact</a>
   </nav>
-
-  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-    <span class="nav__toggle-bar"></span>
-    <span class="nav__toggle-bar"></span>
-  </button>
 </header>
 
 <main id="main">
-  <section id="contact" class="contact" aria-label="Contact" data-ch="07" data-gel="Red" data-k="2200K" data-hue="128">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="eyebrow__idx" aria-hidden="true">07</span>Contact</p>
-      <h2 class="sec-title reveal">Let's work<br><em>together</em></h2>
-    </header>
-
+  <section id="contact" class="contact" aria-label="Contact">
+    <h1>Contact</h1>
     <div class="contact__grid">
       <div class="contact__aside reveal">
-        <p class="contact__pitch">Available for live music, editorial, portrait and event work. Tell me about your project and I’ll get back to you.</p>
+        <p>For bookings, please include the date and location.</p>
         <dl class="contact__list mono">
           <div><dt>Email</dt><dd><a href="mailto:marioopreciadoo@gmail.com">marioopreciadoo@gmail.com</a></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/mariopreciado.art" target="_blank" rel="noopener noreferrer">@mariopreciado.art</a></dd></div>
@@ -153,43 +111,12 @@
       </form>
     </div>
   </section>
-
-  <section id="process" class="process" aria-label="Process" data-ch="05" data-gel="Cyan" data-k="7200K" data-hue="-95">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="eyebrow__idx" aria-hidden="true">05</span>Process</p>
-      <h2 class="sec-title reveal">How it<br><em>works</em></h2>
-    </header>
-
-    <ol class="step-chain">
-        <li class="step reveal" style="--i:0">
-          <span class="step__no mono" aria-hidden="true">01</span>
-          <h3 class="step__name">Enquiry</h3>
-          <p class="step__line">Send the date, the venue and what you need. I come back with availability and a quote.</p>
-        </li>
-        <li class="step reveal" style="--i:1">
-          <span class="step__no mono" aria-hidden="true">02</span>
-          <h3 class="step__name">Brief</h3>
-          <p class="step__line">We lock the scope — set times, access, how many frames, and where the images will run.</p>
-        </li>
-        <li class="step reveal" style="--i:2">
-          <span class="step__no mono" aria-hidden="true">03</span>
-          <h3 class="step__name">The shoot</h3>
-          <p class="step__line">I work light and stay out of the way. Bay Area as standard, available to travel.</p>
-        </li>
-        <li class="step reveal" style="--i:3">
-          <span class="step__no mono" aria-hidden="true">04</span>
-          <h3 class="step__name">Delivery</h3>
-          <p class="step__line">A selected, edited gallery. Additional frames and rush turnaround on request.</p>
-        </li>
-    </ol>
-  </section>
 </main>
 
-<footer class="foot">
-  <p class="foot__mega" aria-hidden="true">Mario Preciado</p>
-  <p class="mono">&copy; <span id="year">2026</span> Mario Preciado Photography</p>
-  <p class="mono foot__made">San Francisco Bay Area</p>
-  <a class="foot__ig" href="https://www.instagram.com/mariopreciado.art" target="_blank" rel="noopener noreferrer" aria-label="Mario Preciado on Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+<footer>
+  <span>© 2026 Mario Preciado Photography</span>
+  <a href="https://www.instagram.com/mariopreciado.art">@mariopreciado.art</a>
+  <a href="#main">Back to top ↑</a>
 </footer>
 
 </body>

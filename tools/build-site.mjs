@@ -11,7 +11,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = path.join(ROOT, 'assets', 'images', 'manifest.json');
 
 // Pair photographs by orientation so the grid can preserve each original crop.
-const order = [3, 2, 1, 7, 9, 11, 8, 10, 5, 6, 4].map(n => "portfolio_" + String(n).padStart(3, "0"));
+const order = [3, 2, 1, 7, 8, 9, 11, 5, 6, 4, 10].map(n => "portfolio_" + String(n).padStart(3, "0"));
 
 function contactBlock() {
   const f = COPY.contact;
@@ -58,12 +58,26 @@ function contactBlock() {
 
 function homePage(images) {
   const e = images[HERO];
-  const main = `<h1 class="sr-only">${SITE.name} Photography</h1>
-    <a class="cover" href="/work/">
+  const main = `<section class="home-intro">
+    <div>
+      <p class="location">Bay Area, California</p>
+      <h1>Live music<br>&amp; portraits</h1>
+      <a class="text-link" href="/work/">View portfolio <span aria-hidden="true">↗</span></a>
+    </div>
+    <a href="/work/" aria-label="Browse the live music portfolio">
       ${picture(e, META[HERO], { sizes: '(max-width: 680px) 92vw, 50vw', eager: true })}
-      ${picture(images.portfolio_007, META.portfolio_007, { sizes: '(max-width: 680px) 92vw, 50vw', eager: true })}
-      <span>View portfolio →</span>
-    </a>`;
+    </a>
+  </section>
+  <section class="home-selection" aria-labelledby="selection">
+    <div class="section-head"><h2 id="selection">From the gallery</h2><a href="/work/">All photos →</a></div>
+    <div class="work__seq">${order.slice(0, 2).map((name, i) => {
+      return frame(name, images[name], { sizes: '(max-width: 680px) 92vw, 46vw', size: 'grid', index: i + 3 });
+    }).join('')}</div>
+  </section>
+  <a class="visuals-link" href="/work/visuals/">
+    <img src="/assets/visuals/01.webp" alt="" width="560" height="315" loading="lazy">
+    <span>Visuals <span aria-hidden="true">↗</span></span>
+  </a>`;
   return page({
     title: `${SITE.name} — Live Music & Concert Photography, Bay Area`,
     description: `${SITE.name} is a Bay Area photographer shooting live music, street, fashion, portraiture and community. Available for shows, editorial and portrait work.`,
@@ -79,16 +93,25 @@ function homePage(images) {
   });
 }
 
+function portfolioHeader(visuals = false) {
+  return `<div class="section-head portfolio-head">
+    <h1>Portfolio</h1>
+    <nav class="categories" aria-label="Portfolio category">
+      <a href="/work/"${visuals ? '' : ' aria-current="page"'}>Live Music</a>
+      <a href="/work/visuals/"${visuals ? ' aria-current="page"' : ''}>Visuals</a>
+    </nav>
+  </div>`;
+}
+
 function workIndexPage(images) {
-  const photos = order.map((name, index) => frame(name, images[name], {
-    sizes: '(max-width: 680px) 94vw, (max-width: 1150px) 46vw, 535px',
-    size: 'grid', index: index + 1,
-  }));
-  const main = `<h1 class="sr-only">Portfolio</h1>
-    <div class="categories" role="group" aria-label="Portfolio category" hidden>
-      <button type="button" aria-pressed="true">Live Music</button>
-      <button type="button" aria-pressed="false" data-visuals>Visuals</button>
-    </div>
+  const photos = order.map((name, index) => {
+    const wide = name === 'portfolio_008';
+    return frame(name, images[name], {
+      sizes: wide ? '(max-width: 1200px) 92vw, 1100px' : '(max-width: 680px) 92vw, (max-width: 1200px) 46vw, 535px',
+      size: wide ? 'wide' : 'grid', index: index + 1,
+    });
+  });
+  const main = `${portfolioHeader()}
     <div class="work__seq">${photos.join('\n')}</div>`;
   return page({
     title: `Portfolio — ${SITE.name}`,
@@ -100,6 +123,22 @@ function workIndexPage(images) {
     main,
   });
 }
+function visualsPage() {
+  const source = 'https://mariopreciado-photography.netlify.app/images/portfolio/Visuals';
+  const clips = ['01', '03', '05'].map(id =>
+    `<video controls playsinline preload="none" poster="/assets/visuals/${id}.webp" aria-label="Visual ${id}">
+      <source src="${source}/${id}.mp4" type="video/mp4">
+      <a href="${source}/${id}.mp4">Download visual ${id}</a>
+    </video>`);
+  return page({
+    title: `Visuals — ${SITE.name}`,
+    description: `A selection of video work from ${SITE.name}.`,
+    canonical: '/work/visuals/',
+    ogImage: '/assets/visuals/01.webp',
+    main: `${portfolioHeader(true)}<div class="visuals">${clips.join('\n')}</div>`,
+  });
+}
+
 function framePage(name, images, order) {
   const entry = images[name];
   const meta = META[name];
@@ -215,6 +254,7 @@ async function main() {
 
   written.push(await emit('index.html', homePage(images)));
   written.push(await emit('work/index.html', workIndexPage(images)));
+  written.push(await emit('work/visuals/index.html', visualsPage()));
   for (const name of order) {
     written.push(await emit(`work/${slugify(META[name].title)}/index.html`, framePage(name, images, order)));
   }

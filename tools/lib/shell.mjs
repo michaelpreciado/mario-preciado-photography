@@ -83,6 +83,7 @@ function nav(current) {
 const footer = () => `<footer>
   <span>© ${new Date().getFullYear()} ${SITE.name} Photography</span>
   <a href="${SITE.instagram}">${SITE.instagramHandle}</a>
+  <a href="#main">Back to top ↑</a>
 </footer>`;
 
 const lightbox = () => `<dialog id="lb" class="lb" aria-label="Full screen frame">

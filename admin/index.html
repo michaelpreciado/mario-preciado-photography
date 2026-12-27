@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Gallery admin — Mario Preciado</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <main>
+    <a href="/work/">← Portfolio</a>
+    <h1>Gallery admin</h1>
+    <form id="connect">
+      <p>Create a GitHub fine-grained token for this repository with Contents read and write access. The token stays in memory until you leave the page.</p>
+      <label for="token">GitHub access token</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <button>Connect to GitHub</button>
+    </form>
+    <form id="editor" hidden>
+      <fieldset id="fields">
+        <legend class="sr-only">Gallery photos</legend>
+        <div class="toolbar">
+          <label>Add photos <input id="uploads" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
+          <button type="submit">Publish gallery</button>
+        </div>
+        <p>Captions appear in the full-screen viewer. Publishing saves your changes to GitHub.</p>
+        <ol id="photos"></ol>
+      </fieldset>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

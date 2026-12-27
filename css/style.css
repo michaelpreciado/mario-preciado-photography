@@ -61,7 +61,6 @@ html { scrollbar-gutter: stable; }
 .frame--wide { grid-column: 1 / -1; }
 .frame--wide img { max-height: 78svh; object-fit: cover; }
 .frame__link { display: block; }
-.frame__cap { margin-top: 8px; color: #c3b7c0; font-size: 13px; }
 .frame__media { background-size: cover; }
 .frame__zoom, .lb button { position: absolute; right: 10px; top: 10px; padding: 0; width: 44px; height: 44px; border: none; background: #0009; }
 @media (hover:hover) {

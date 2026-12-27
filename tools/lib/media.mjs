@@ -99,7 +99,6 @@ export function frame(name, entry, { sizes, size, index }) {
     `  <a class="frame__link" href="/work/${slug}/" aria-label="View ${esc(meta.title)}">`,
     indent(media(entry, meta, { sizes, eager: index <= 2 }), 4),
     `  </a>`,
-    `  <figcaption class="frame__cap"><a href="/work/${slug}/">${esc(meta.title)}</a></figcaption>`,
     `</figure>`,
   ].join('\n');
 }

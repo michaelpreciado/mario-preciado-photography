@@ -1,0 +1,14 @@
+main { padding-block: 2rem; }
+#connect { max-width: 42rem; }
+#connect button { margin-top: 1rem; }
+#fields { margin: 0; padding: 0; border: 0; min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+#photos { list-style: none; padding: 0; }
+#photos li { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 1.5rem; padding-block: 1.5rem; border-top: 1px solid #393039; }
+#photos label { display: block; margin-bottom: .75rem; }
+#photos img { max-height: 18rem; object-fit: contain; object-position: top; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+#status { position: sticky; bottom: 0; background: #050505; color: #64f5ff; }
+@media (max-width: 680px) {
+  #photos li { grid-template-columns: 1fr; }
+}

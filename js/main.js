@@ -1,8 +1,9 @@
+import { loadGallery } from './gallery.js';
 import { initLightbox } from './lightbox.js';
 import { initForm } from './form.js';
 
-initLightbox();
 initForm();
+loadGallery().then(initLightbox);
 
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 

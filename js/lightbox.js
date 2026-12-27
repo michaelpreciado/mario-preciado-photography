@@ -1,5 +1,5 @@
 // Open the responsive gallery images in a native dialog. Detail URLs remain
-// available through each caption and through modified clicks on the image.
+// available through modified clicks on the image.
 import { lockScroll, unlockScroll } from './env.js';
 
 const ICON_EXPAND =
@@ -118,7 +118,10 @@ export function initLightbox() {
     stage.style.removeProperty('--dx');
 
     const title = fig.dataset.title ?? document.querySelector('.solo__title')?.textContent ?? '';
-    if (meta) meta.textContent = `${String(index + 1).padStart(2, '0')} / ${String(frames.length).padStart(2, '0')} — ${title}`;
+    if (meta) {
+      const caption = fig.dataset.caption;
+      meta.textContent = `${String(index + 1).padStart(2, '0')} / ${String(frames.length).padStart(2, '0')} — ${title}` + (caption ? ' · ' + caption : '');
+    }
 
     const single = frames.length < 2;
     prevBtn.hidden = single;

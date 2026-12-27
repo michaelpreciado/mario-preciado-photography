@@ -7,7 +7,7 @@ loadGallery().then(initLightbox);
 
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-for (const video of document.querySelectorAll('.visuals video')) {
+for (const video of document.querySelectorAll('.visuals video, .visuals-preview video')) {
   if (!('IntersectionObserver' in window)) break;
 
   let inView = false;
@@ -28,6 +28,23 @@ for (const video of document.querySelectorAll('.visuals video')) {
         // Native controls remain available when autoplay is blocked.
       });
     }
+  }
+
+  const toggle = video.closest('.visuals-preview')?.querySelector('.visuals-toggle');
+  if (toggle) {
+    const updateLabel = () => {
+      toggle.textContent = video.paused ? 'Play preview' : 'Pause preview';
+    };
+    video.addEventListener('play', updateLabel);
+    video.addEventListener('pause', updateLabel);
+    toggle.addEventListener('click', () => {
+      if (video.paused) {
+        video.play().catch(updateLabel);
+      } else {
+        video.pause();
+      }
+    });
+    toggle.hidden = false;
   }
 
   video.addEventListener('pause', () => {

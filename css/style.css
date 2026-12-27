@@ -53,8 +53,32 @@ html { scrollbar-gutter: stable; }
 .text-link { display: inline-block; margin-top: 26px; border-bottom: 1px solid #ff91ec; padding: 4px 0; }
 .home-selection { margin: 48px 0; }
 .section-head h2 { font-size: clamp(18px, 3vw, 26px); font-weight: 400; }
-.visuals-link { position: relative; display: grid; align-items: center; grid-template-columns: 1fr 1fr; border-top: 1px solid #393039; gap: 24px; padding-top: 24px; font: 22px Pixel, monospace; }
-.visuals-link img { aspect-ratio: 16/9; object-fit: cover; }
+.visuals-preview { position: relative; margin-top: 36px; }
+.visuals-link { display: grid; position: relative; isolation: isolate; overflow: hidden; border: 2px solid #c58dbb; }
+.visuals-link video { display: block; width: 100%; aspect-ratio: 21/9; object-fit: cover; background: #160d19; }
+.visuals-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, #09030d55 5px 6px),
+    repeating-linear-gradient(90deg, transparent 0 5px, #09030d44 5px 6px),
+    linear-gradient(0deg, #09030dc9, transparent 66%);
+}
+.visuals-label {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(12px, 3vw, 32px);
+  left: clamp(12px, 3vw, 32px);
+  padding: 8px 12px;
+  background: #100813;
+  color: #fff;
+  box-shadow: 4px 4px 0 #ff91ec;
+  font: clamp(16px, 3.5vw, 36px)/1.2 Pixel, monospace;
+}
+.visuals-link:hover .visuals-label, .visuals-link:focus-visible .visuals-label { color: #ff91ec; }
+.visuals-toggle { position: absolute; z-index: 2; top: 10px; right: 10px; padding: 8px 10px; font-size: 11px; }
 .visuals { display: grid; gap: 24px; }
 .visuals video { display: block; width: 100%; max-height: 76svh; aspect-ratio: 16/9; background: #100d11; }
 .frame { margin: 0; min-width: 0; }
@@ -95,7 +119,7 @@ input, textarea { min-width: 0; width: 100%; background: #111; border: 1px solid
   .work__seq, .home-intro { grid-template-columns: 1fr; }
   .work__seq { row-gap: 28px; }
   .home-intro h1 { font-size: clamp(26px, 7vw, 48px); }
-  .visuals-link { font-size: clamp(14px, 4vw, 22px); }
+  .visuals-link video { aspect-ratio: 16/9; }
   .home-intro img { max-height: 62svh; }
   .portfolio-head { gap: 10px 18px; }
   .portfolio-head h1 { font-size: 22px; }

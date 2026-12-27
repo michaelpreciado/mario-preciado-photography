@@ -74,10 +74,15 @@ function homePage(images) {
       return frame(name, images[name], { sizes: '(max-width: 680px) 92vw, 46vw', size: 'grid', index: i + 3 });
     }).join('')}</div>
   </section>
-  <a class="visuals-link" href="/work/visuals/">
-    <img src="/assets/visuals/01.webp" alt="" width="560" height="315" loading="lazy">
-    <span>Visuals <span aria-hidden="true">↗</span></span>
-  </a>`;
+  <div class="visuals-preview">
+    <a class="visuals-link" href="/work/visuals/">
+      <video id="visuals-preview-video" muted loop playsinline preload="none" poster="/assets/visuals/01.webp" aria-hidden="true">
+        <source src="https://mariopreciado-photography.netlify.app/images/portfolio/Visuals/01.mp4" type="video/mp4">
+      </video>
+      <span class="visuals-label">Visuals <span aria-hidden="true">↗</span></span>
+    </a>
+    <button type="button" class="visuals-toggle" aria-controls="visuals-preview-video" hidden>Play preview</button>
+  </div>`;
   return page({
     title: `${SITE.name} — Live Music & Concert Photography, Bay Area`,
     description: `${SITE.name} is a Bay Area photographer shooting live music, street, fashion, portraiture and community. Available for shows, editorial and portrait work.`,

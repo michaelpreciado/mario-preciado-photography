@@ -126,7 +126,7 @@ function workIndexPage(images) {
 function visualsPage() {
   const source = 'https://mariopreciado-photography.netlify.app/images/portfolio/Visuals';
   const clips = ['01', '03', '05'].map(id =>
-    `<video controls playsinline preload="none" poster="/assets/visuals/${id}.webp" aria-label="Visual ${id}">
+    `<video controls muted loop playsinline preload="none" poster="/assets/visuals/${id}.webp" aria-label="Visual ${id}">
       <source src="${source}/${id}.mp4" type="video/mp4">
       <a href="${source}/${id}.mp4">Download visual ${id}</a>
     </video>`);
